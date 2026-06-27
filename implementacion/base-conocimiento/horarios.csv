@@ -1,0 +1,19 @@
+sede,ciudad,especialidad,dias,hora_inicio,hora_fin
+SaludPlus Centro,Arequipa,Cardiologia,Lunes a Viernes,08:00,14:00
+SaludPlus Centro,Arequipa,Pediatria,Lunes a Sabado,08:00,18:00
+SaludPlus Centro,Arequipa,Medicina General,Lunes a Domingo,07:00,21:00
+SaludPlus Yanahuara,Arequipa,Ginecologia,Lunes a Viernes,09:00,15:00
+SaludPlus Yanahuara,Arequipa,Dermatologia,Martes y Jueves,10:00,16:00
+SaludPlus Lima Norte,Lima,Pediatria,Lunes a Sabado,09:00,18:00
+SaludPlus Lima Norte,Lima,Traumatologia,Lunes a Viernes,08:00,16:00
+SaludPlus Lima Norte,Lima,Medicina General,Lunes a Domingo,07:00,22:00
+SaludPlus San Isidro,Lima,Cardiologia,Lunes a Viernes,08:00,17:00
+SaludPlus San Isidro,Lima,Neurologia,Lunes y Miercoles,09:00,14:00
+SaludPlus Cusco,Cusco,Medicina General,Lunes a Domingo,07:00,20:00
+SaludPlus Cusco,Cusco,Cardiologia,Martes y Jueves,08:00,13:00
+SaludPlus Trujillo,Trujillo,Neurologia,Lunes a Viernes,09:00,15:00
+SaludPlus Trujillo,Trujillo,Pediatria,Lunes a Sabado,08:00,17:00
+SaludPlus Chiclayo,Chiclayo,Medicina General,Lunes a Domingo,07:00,21:00
+SaludPlus Chiclayo,Chiclayo,Ginecologia,Lunes a Viernes,09:00,15:00
+SaludPlus Piura,Piura,Dermatologia,Lunes Miercoles Viernes,10:00,16:00
+SaludPlus Piura,Piura,Medicina General,Lunes a Domingo,07:00,20:00

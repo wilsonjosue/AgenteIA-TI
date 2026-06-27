@@ -1,0 +1,8 @@
+seguro,tipo,cubre_consulta,cubre_emergencia,cubre_hospitalizacion,copago_consulta
+Pacifico EPS,Privado,Si,Si,Si,S/ 20
+Rimac Seguros,Privado,Si,Parcial,Si,S/ 30
+Mapfre,Privado,Si,Si,Parcial,S/ 25
+La Positiva,Privado,Si,Parcial,No,S/ 35
+SIS (Seguro Integral de Salud),Estatal,Si,Si,Si,S/ 0
+EsSalud,Estatal,Si,Si,Si,S/ 0
+Particular (sin seguro),Particular,Si,Si,Si,Tarifa completa

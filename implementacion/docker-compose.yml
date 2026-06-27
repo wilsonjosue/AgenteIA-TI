@@ -1,0 +1,21 @@
+services:
+  flowise:
+    image: flowiseai/flowise:latest
+    container_name: flowise-saludplus
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      # Credenciales para entrar a la UI de Flowise (cámbialas si quieres)
+      - FLOWISE_USERNAME=admin
+      - FLOWISE_PASSWORD=saludplus2026
+      # Carpeta interna donde Flowise guarda flujos y base de datos
+      - DATABASE_PATH=/root/.flowise
+      - APIKEY_PATH=/root/.flowise
+      - SECRETKEY_PATH=/root/.flowise
+      - LOG_PATH=/root/.flowise/logs
+      - BLOB_STORAGE_PATH=/root/.flowise/storage
+    volumes:
+      # Persiste los datos del agente en ./flowise-data (sobrevive a reinicios)
+      - ./flowise-data:/root/.flowise

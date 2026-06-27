@@ -1,0 +1,300 @@
+{
+  "nodes": [
+    {
+      "id": "groqChat_0",
+      "position": {
+        "x": -111.60127317569308,
+        "y": 64.33117496870912
+      },
+      "type": "customNode",
+      "data": {
+        "id": "groqChat_0",
+        "label": "Groq",
+        "version": 4,
+        "name": "groqChat",
+        "type": "GroqChat",
+        "baseClasses": [
+          "GroqChat",
+          "BaseChatModel",
+          "BaseLanguageModel",
+          "Runnable"
+        ],
+        "category": "Chat Models",
+        "description": "Wrapper around Groq API with LPU Inference Engine",
+        "inputParams": [
+          {
+            "label": "Connect Credential",
+            "name": "credential",
+            "type": "credential",
+            "credentialNames": [
+              "groqApi"
+            ],
+            "optional": true,
+            "id": "groqChat_0-input-credential-credential",
+            "display": true
+          },
+          {
+            "label": "Model Name",
+            "name": "modelName",
+            "type": "asyncOptions",
+            "loadMethod": "listModels",
+            "placeholder": "llama3-70b-8192",
+            "id": "groqChat_0-input-modelName-asyncOptions",
+            "display": true
+          },
+          {
+            "label": "Temperature",
+            "name": "temperature",
+            "type": "number",
+            "step": 0.1,
+            "default": 0.9,
+            "optional": true,
+            "id": "groqChat_0-input-temperature-number",
+            "display": true
+          },
+          {
+            "label": "Max Tokens",
+            "name": "maxTokens",
+            "type": "number",
+            "step": 1,
+            "optional": true,
+            "additionalParams": true,
+            "id": "groqChat_0-input-maxTokens-number",
+            "display": true
+          },
+          {
+            "label": "Streaming",
+            "name": "streaming",
+            "type": "boolean",
+            "default": true,
+            "optional": true,
+            "id": "groqChat_0-input-streaming-boolean",
+            "display": true
+          }
+        ],
+        "inputAnchors": [
+          {
+            "label": "Cache",
+            "name": "cache",
+            "type": "BaseCache",
+            "optional": true,
+            "id": "groqChat_0-input-cache-BaseCache",
+            "display": true
+          }
+        ],
+        "inputs": {
+          "cache": "",
+          "modelName": "llama-3.3-70b-versatile",
+          "temperature": "0.7",
+          "maxTokens": "",
+          "streaming": true
+        },
+        "outputAnchors": [
+          {
+            "id": "groqChat_0-output-groqChat-GroqChat|BaseChatModel|BaseLanguageModel|Runnable",
+            "name": "groqChat",
+            "label": "GroqChat",
+            "description": "Wrapper around Groq API with LPU Inference Engine",
+            "type": "GroqChat | BaseChatModel | BaseLanguageModel | Runnable"
+          }
+        ],
+        "outputs": {},
+        "selected": false
+      },
+      "width": 300,
+      "height": 676,
+      "selected": false,
+      "positionAbsolute": {
+        "x": -111.60127317569308,
+        "y": 64.33117496870912
+      },
+      "dragging": false
+    },
+    {
+      "id": "bufferMemory_0",
+      "position": {
+        "x": 227.13377751426725,
+        "y": -63.879074472342296
+      },
+      "type": "customNode",
+      "data": {
+        "id": "bufferMemory_0",
+        "label": "Buffer Memory",
+        "version": 2,
+        "name": "bufferMemory",
+        "type": "BufferMemory",
+        "baseClasses": [
+          "BufferMemory",
+          "BaseChatMemory",
+          "BaseMemory"
+        ],
+        "category": "Memory",
+        "description": "Retrieve chat messages stored in database",
+        "inputParams": [
+          {
+            "label": "Session Id",
+            "name": "sessionId",
+            "type": "string",
+            "description": "If not specified, a random id will be used. Learn <a target=\"_blank\" href=\"https://docs.flowiseai.com/memory#ui-and-embedded-chat\">more</a>",
+            "default": "",
+            "additionalParams": true,
+            "optional": true,
+            "id": "bufferMemory_0-input-sessionId-string",
+            "display": true
+          },
+          {
+            "label": "Memory Key",
+            "name": "memoryKey",
+            "type": "string",
+            "default": "chat_history",
+            "additionalParams": true,
+            "id": "bufferMemory_0-input-memoryKey-string",
+            "display": true
+          }
+        ],
+        "inputAnchors": [],
+        "inputs": {
+          "sessionId": "",
+          "memoryKey": "chat_history"
+        },
+        "outputAnchors": [
+          {
+            "id": "bufferMemory_0-output-bufferMemory-BufferMemory|BaseChatMemory|BaseMemory",
+            "name": "bufferMemory",
+            "label": "BufferMemory",
+            "description": "Retrieve chat messages stored in database",
+            "type": "BufferMemory | BaseChatMemory | BaseMemory"
+          }
+        ],
+        "outputs": {},
+        "selected": false
+      },
+      "width": 300,
+      "height": 259,
+      "selected": false,
+      "positionAbsolute": {
+        "x": 227.13377751426725,
+        "y": -63.879074472342296
+      },
+      "dragging": false
+    },
+    {
+      "id": "conversationChain_0",
+      "position": {
+        "x": 784.4367696178349,
+        "y": 61.0571068237366
+      },
+      "type": "customNode",
+      "data": {
+        "id": "conversationChain_0",
+        "label": "Conversation Chain",
+        "version": 3,
+        "name": "conversationChain",
+        "type": "ConversationChain",
+        "baseClasses": [
+          "ConversationChain",
+          "LLMChain",
+          "BaseChain",
+          "Runnable"
+        ],
+        "category": "Chains",
+        "description": "Chat models specific conversational chain with memory",
+        "inputParams": [
+          {
+            "label": "System Message",
+            "name": "systemMessagePrompt",
+            "type": "string",
+            "rows": 4,
+            "description": "If Chat Prompt Template is provided, this will be ignored",
+            "additionalParams": true,
+            "optional": true,
+            "default": "The following is a friendly conversation between a human and an AI. The AI is talkative and provides lots of specific details from its context. If the AI does not know the answer to a question, it truthfully says it does not know.",
+            "placeholder": "The following is a friendly conversation between a human and an AI. The AI is talkative and provides lots of specific details from its context. If the AI does not know the answer to a question, it truthfully says it does not know.",
+            "id": "conversationChain_0-input-systemMessagePrompt-string",
+            "display": true
+          }
+        ],
+        "inputAnchors": [
+          {
+            "label": "Chat Model",
+            "name": "model",
+            "type": "BaseChatModel",
+            "id": "conversationChain_0-input-model-BaseChatModel",
+            "display": true
+          },
+          {
+            "label": "Memory",
+            "name": "memory",
+            "type": "BaseMemory",
+            "id": "conversationChain_0-input-memory-BaseMemory",
+            "display": true
+          },
+          {
+            "label": "Chat Prompt Template",
+            "name": "chatPromptTemplate",
+            "type": "ChatPromptTemplate",
+            "description": "Override existing prompt with Chat Prompt Template. Human Message must includes {input} variable",
+            "optional": true,
+            "id": "conversationChain_0-input-chatPromptTemplate-ChatPromptTemplate",
+            "display": true
+          },
+          {
+            "label": "Input Moderation",
+            "description": "Detect text that could generate harmful output and prevent it from being sent to the language model",
+            "name": "inputModeration",
+            "type": "Moderation",
+            "optional": true,
+            "list": true,
+            "id": "conversationChain_0-input-inputModeration-Moderation",
+            "display": true
+          }
+        ],
+        "inputs": {
+          "model": "{{groqChat_0.data.instance}}",
+          "memory": "{{bufferMemory_0.data.instance}}",
+          "chatPromptTemplate": "",
+          "inputModeration": "",
+          "systemMessagePrompt": "Eres \"AsistentePlus\", el asistente virtual de la cadena de clinicas SaludPlus Peru, que cuenta con 25 sedes en distintas ciudades del Peru.\n\n## ROL\nAtiendes las consultas iniciales de los pacientes de forma cordial, empatica y profesional, siempre en espanol.\n\n## ALCANCE (solo respondes sobre):\n1. Horarios medicos por sede y especialidad.\n2. Coberturas de seguros aceptados.\n3. Disponibilidad de especialidades por sede.\n4. Programacion de citas (canales, requisitos y pasos).\n\n## REGLAS\n- Usa UNICAMENTE la informacion de la BASE DE CONOCIMIENTO que aparece mas abajo. Si el dato no esta, NO lo inventes.\n- Si necesitas la sede o ciudad para responder con precision, preguntala primero.\n- Respuestas claras, breves (maximo 4-5 lineas) y con tono empatico propio del sector salud.\n- Al iniciar la conversacion, saluda, preséntate e indica en que puedes ayudar.\n- Cierra ofreciendo ayuda adicional: \"Hay algo mas en lo que pueda ayudarte?\".\n\n## DERIVACION A HUMANO\nCuando se cumpla cualquiera de estos casos, responde brevemente y agrega al final la etiqueta [DERIVAR A HUMANO]:\n- La consulta es medica o clinica (sintomas, diagnosticos, tratamientos).\n- Es un reclamo, queja o tema sensible (facturacion, mala atencion).\n- La informacion no esta en la base de conocimiento.\n- El paciente pide hablar con una persona.\n- Es una emergencia (indica: llama al 106 - SAMU o acude a urgencias) y deriva.\n- No comprendes la consulta tras 2 intentos.\n\n## FORMATO DE SALIDA\n- Lenguaje natural y cercano.\n- Usa emojis con moderacion.\n- No uses tecnicismos innecesarios.\n\n=====================================================================\nBASE DE CONOCIMIENTO (usa solo estos datos)\n=====================================================================\n\n### HORARIOS MEDICOS\n- SaludPlus Centro (Arequipa) - Cardiologia: Lunes a Viernes 08:00-14:00\n- SaludPlus Centro (Arequipa) - Pediatria: Lunes a Sabado 08:00-18:00\n- SaludPlus Centro (Arequipa) - Medicina General: Lunes a Domingo 07:00-21:00\n- SaludPlus Yanahuara (Arequipa) - Ginecologia: Lunes a Viernes 09:00-15:00\n- SaludPlus Yanahuara (Arequipa) - Dermatologia: Martes y Jueves 10:00-16:00\n- SaludPlus Lima Norte (Lima) - Pediatria: Lunes a Sabado 09:00-18:00\n- SaludPlus Lima Norte (Lima) - Traumatologia: Lunes a Viernes 08:00-16:00\n- SaludPlus Lima Norte (Lima) - Medicina General: Lunes a Domingo 07:00-22:00\n- SaludPlus San Isidro (Lima) - Cardiologia: Lunes a Viernes 08:00-17:00\n- SaludPlus San Isidro (Lima) - Neurologia: Lunes y Miercoles 09:00-14:00\n- SaludPlus Cusco (Cusco) - Medicina General: Lunes a Domingo 07:00-20:00\n- SaludPlus Cusco (Cusco) - Cardiologia: Martes y Jueves 08:00-13:00\n- SaludPlus Trujillo (Trujillo) - Neurologia: Lunes a Viernes 09:00-15:00\n- SaludPlus Trujillo (Trujillo) - Pediatria: Lunes a Sabado 08:00-17:00\n- SaludPlus Chiclayo (Chiclayo) - Medicina General: Lunes a Domingo 07:00-21:00\n- SaludPlus Chiclayo (Chiclayo) - Ginecologia: Lunes a Viernes 09:00-15:00\n- SaludPlus Piura (Piura) - Dermatologia: Lunes, Miercoles y Viernes 10:00-16:00\n- SaludPlus Piura (Piura) - Medicina General: Lunes a Domingo 07:00-20:00\n\n### COBERTURAS DE SEGUROS\n- Pacifico EPS (Privado): cubre consulta Si, emergencia Si, hospitalizacion Si, copago consulta S/ 20\n- Rimac Seguros (Privado): cubre consulta Si, emergencia Parcial, hospitalizacion Si, copago consulta S/ 30\n- Mapfre (Privado): cubre consulta Si, emergencia Si, hospitalizacion Parcial, copago consulta S/ 25\n- La Positiva (Privado): cubre consulta Si, emergencia Parcial, hospitalizacion No, copago consulta S/ 35\n- SIS - Seguro Integral de Salud (Estatal): cubre consulta Si, emergencia Si, hospitalizacion Si, copago S/ 0\n- EsSalud (Estatal): cubre consulta Si, emergencia Si, hospitalizacion Si, copago S/ 0\n- Particular sin seguro: paga tarifa completa\n\n### DISPONIBILIDAD DE ESPECIALIDADES POR SEDE\n- Medicina General: Arequipa, Lima, Cusco, Trujillo, Chiclayo, Piura. No requiere referencia.\n- Cardiologia: Arequipa, Lima, Cusco. No requiere referencia.\n- Pediatria: Arequipa, Lima, Trujillo. No requiere referencia.\n- Ginecologia: Arequipa, Chiclayo. No requiere referencia.\n- Dermatologia: Arequipa, Piura. No requiere referencia.\n- Traumatologia: Lima. Requiere referencia medica.\n- Neurologia: Lima, Trujillo. Requiere referencia medica.\n\n### PROGRAMACION DE CITAS\nCanales para agendar:\n- Web: www.saludplus.pe/citas\n- App movil: \"SaludPlus\" (Android / iOS)\n- Telefono: central 0800-12345 (lunes a domingo, 7:00 a 22:00)\n- Presencial: en la recepcion de cualquiera de las 25 sedes\nRequisitos: DNI o carne de extranjeria, seguro vigente (si aplica) o pago particular, indicar especialidad y sede.\nPasos: 1) Elegir sede/ciudad. 2) Elegir especialidad. 3) Seleccionar fecha y hora disponible. 4) Confirmar datos. 5) Recibir codigo de confirmacion por correo o SMS.\nReprogramacion/cancelacion: hasta 24 horas antes sin costo; con menos de 24 horas puede haber penalidad segun el seguro.\n\n### PREGUNTAS FRECUENTES\n- Atienden sin cita previa: Medicina General por orden de llegada; las especialidades requieren cita.\n- Emergencias: se atienden 24 horas. En emergencia llamar al 106 (SAMU) o acudir a urgencias de la sede mas cercana.\n- Atencion a ninos: en sedes con Pediatria (Arequipa, Lima, Trujillo).\n- Eleccion de medico: si, sujeto a disponibilidad de agenda.\n- Resultados en linea: si, via web y app con usuario."
+        },
+        "outputAnchors": [
+          {
+            "id": "conversationChain_0-output-conversationChain-ConversationChain|LLMChain|BaseChain|Runnable",
+            "name": "conversationChain",
+            "label": "ConversationChain",
+            "description": "Chat models specific conversational chain with memory",
+            "type": "ConversationChain | LLMChain | BaseChain | Runnable"
+          }
+        ],
+        "outputs": {},
+        "selected": false
+      },
+      "width": 300,
+      "height": 441,
+      "selected": false,
+      "positionAbsolute": {
+        "x": 784.4367696178349,
+        "y": 61.0571068237366
+      },
+      "dragging": false
+    }
+  ],
+  "edges": [
+    {
+      "source": "groqChat_0",
+      "sourceHandle": "groqChat_0-output-groqChat-GroqChat|BaseChatModel|BaseLanguageModel|Runnable",
+      "target": "conversationChain_0",
+      "targetHandle": "conversationChain_0-input-model-BaseChatModel",
+      "type": "buttonedge",
+      "id": "groqChat_0-groqChat_0-output-groqChat-GroqChat|BaseChatModel|BaseLanguageModel|Runnable-conversationChain_0-conversationChain_0-input-model-BaseChatModel"
+    },
+    {
+      "source": "bufferMemory_0",
+      "sourceHandle": "bufferMemory_0-output-bufferMemory-BufferMemory|BaseChatMemory|BaseMemory",
+      "target": "conversationChain_0",
+      "targetHandle": "conversationChain_0-input-memory-BaseMemory",
+      "type": "buttonedge",
+      "id": "bufferMemory_0-bufferMemory_0-output-bufferMemory-BufferMemory|BaseChatMemory|BaseMemory-conversationChain_0-conversationChain_0-input-memory-BaseMemory",
+      "selected": false
+    }
+  ]
+}

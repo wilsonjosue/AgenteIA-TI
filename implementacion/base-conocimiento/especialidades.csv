@@ -1,0 +1,8 @@
+especialidad,sedes_disponibles,requiere_referencia,tiempo_consulta_min
+Medicina General,Arequipa Lima Cusco Trujillo Chiclayo Piura,No,20
+Cardiologia,Arequipa Lima Cusco,No,30
+Pediatria,Arequipa Lima Trujillo,No,25
+Ginecologia,Arequipa Chiclayo,No,30
+Dermatologia,Arequipa Piura,No,20
+Traumatologia,Lima,Si,30
+Neurologia,Lima Trujillo,Si,40
